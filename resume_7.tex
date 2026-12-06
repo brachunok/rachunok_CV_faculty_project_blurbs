@@ -1,0 +1,105 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Industry resume tailored from academic CV
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass[10pt,letterpaper,roman]{moderncv}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[scale=0.82,top=0.62in,bottom=0.62in]{geometry}
+\usepackage{color,hyperref,url}
+\usepackage{enumitem}
+\usepackage{xpatch}
+
+\moderncvstyle{banking}
+\moderncvcolor{black}
+
+\definecolor{darkblue}{rgb}{0.0,0.0,0.55}
+\hypersetup{colorlinks,breaklinks,linkcolor=darkblue,urlcolor=darkblue,
+  anchorcolor=darkblue,citecolor=darkblue}
+
+\title{\textbf{Benjamin (Ben) Rachunok}}
+\address{Raleigh, NC}{}
+\mobile{+1 (910) 398-7206}
+\phone{+1 (919) 513-7220}
+\email{barachun@ncsu.edu}
+\homepage{http://brachunok.com}{brachunok.com}
+
+\makeatletter
+\xpatchcmd\maketitle
+   {\titlestyle{~|~\@title}}%
+   {\par\vskip0.4ex\titlestyle{\@title}}%
+   {}{}
+\makeatother
+
+\setlength{\hintscolumnwidth}{2.25cm}
+\setlength{\separatorcolumnwidth}{0.02\textwidth}
+\setlength{\parskip}{3pt}
+\setlist[itemize]{leftmargin=*,topsep=2pt,itemsep=2pt,parsep=0pt}
+\renewcommand{\baselinestretch}{1.0}
+
+\newcommand{\resumeitem}[1]{\item #1}
+\newcommand{\tightsection}[1]{\vspace{-0.05cm}\section{#1}\vspace{-0.02cm}}
+
+\begin{document}
+\maketitle
+\vspace{-0.35cm}
+
+\tightsection{Target}
+Energy analytics, climate infrastructure modeling, optimization, machine learning, and risk analysis roles developing decision-ready models for AI/ML software footprints, energy use, carbon emissions, resource consumption, and climate operations.
+
+\tightsection{Professional Summary}
+Assistant Professor of Industrial and Systems Engineering with expertise in statistical learning, optimization, simulation, and probabilistic decision-making for energy, climate, and infrastructure systems. Experience developing models that estimate resource use, environmental impacts, system risks, and operational trade-offs across power, water, transportation, and climate-exposed communities. Published and funded research includes energy and water demand modeling, environmental impacts of digital systems, renewable energy forecasting, stochastic power systems operations, interpretable machine learning, natural language processing, and infrastructure restoration optimization.
+
+\tightsection{Core Capabilities}
+\cvitem{Modeling}{Statistical learning, interpretable machine learning, forecasting, simulation, uncertainty quantification, risk analysis, probabilistic decision-making}
+\cvitem{Energy \& climate}{Energy consumption modeling, carbon and environmental footprint analysis, renewable energy forecasting, climate impacts, infrastructure resilience}
+\cvitem{Optimization}{Stochastic power systems operations, post-disaster restoration optimization, resource allocation, scenario generation, inventory and system trade-off analysis}
+\cvitem{Analytics}{Problem framing, stakeholder translation, research-to-product methodology development, Python, R, SQL, geospatial data, survey data, NLP}
+
+\tightsection{Professional Experience}
+\cventry{2023--present}{North Carolina State University}{Assistant Professor, Industrial and Systems Engineering}{Raleigh, NC}{}{
+\begin{itemize}
+\resumeitem{Lead an applied analytics research group developing statistical, optimization, and simulation models for energy, water, climate, and infrastructure decision-making.}
+\resumeitem{Frame ambiguous decision problems with public-sector, utility, and research partners; convert domain questions into estimation methods, metrics, and reproducible modeling workflows.}
+\resumeitem{Principal investigator on projects totaling over \$300K focused on data center water use, power system restoration optimization, short-term outage prediction, climate resilience, and climate-health systems impacts.}
+\end{itemize}}
+
+\cventry{2020--2022}{Stanford University}{Postdoctoral Researcher, Civil and Environmental Engineering}{Stanford, CA}{}{
+\begin{itemize}
+\resumeitem{Developed socio-hydrological models estimating household water use, affordability, and drought impacts under alternative operational and policy conditions.}
+\resumeitem{Co-led funded research translating environmental data into household-level risk and decision metrics for drought, affordability, and access.}
+\end{itemize}}
+
+\cventry{2017--2020}{Sandia National Laboratories}{R\&D Intern, Center for Computing Research}{Albuquerque, NM}{}{
+\begin{itemize}
+\resumeitem{Built and evaluated wind power scenario generation methods for stochastic power systems operations, linking renewable uncertainty to operational decision quality.}
+\resumeitem{Collaborated with energy systems researchers on probabilistic modeling workflows for infrastructure operations and risk.}
+\end{itemize}}
+\clearpage
+\tightsection{Selected Projects and Research}
+\cvitem{Data centers}{Lead PI, North Carolina Data Center Water Use Analysis (\$99,820): developing data and modeling methods to estimate water use associated with data center operations and support infrastructure planning decisions.}
+\cvitem{Power systems}{Lead PI, North Carolina Power System Restoration Optimization (\$99,719): designing optimization models for post-disaster restoration decisions in electric power systems.}
+\cvitem{Forecasting}{Lead PI, DOE Digitizing Utilities Prize (\$75,000): developing analytics and prediction methods for short-term power outage risk.}
+\cvitem{AI \& climate}{Lead NC State PI, AI for Real-time Prediction of Extreme Weather Events (\$30,000): building a global research collaboration around AI-enabled climate resilience.}
+\cvitem{Footprints}{Co-authored analysis estimating water, land, and carbon footprints of Internet use, linking digital activity patterns to environmental impacts.}
+\cvitem{Operations}{Assessed wind power scenario generation methods for stochastic power systems operations; modeled temperature-sensitive electricity demand and residential water use with interpretable ML.}
+
+\tightsection{Selected Publications}
+\cvitem{2024}{\textbf{Rachunok}, Verma, and Fletcher. ``Predicting and understanding residential water use with interpretable machine learning.'' \textit{Environmental Research Letters}.}
+\cvitem{2023}{\textbf{Rachunok} and Fletcher. ``Socio-hydrological drought impacts on urban water affordability.'' \textit{Nature Water}.}
+\cvitem{2021}{Obringer, \textbf{Rachunok}, Maia-Silva, Arbabzadeh, Nateghi, and Madani. ``The overlooked environmental footprint of increasing Internet use.'' \textit{Resources, Conservation and Recycling}.}
+\cvitem{2021}{Choi, \textbf{Rachunok}, and Nateghi. ``Short-term solar irradiance forecasting using convolutional neural networks and cloud imagery.'' \textit{Environmental Research Letters}.}
+\cvitem{2020}{\textbf{Rachunok}, Staid, Watson, and Woodruff. ``Assessment of wind power scenario creation methods for stochastic power systems operations.'' \textit{Applied Energy}.}
+
+\tightsection{Education}
+\cventry{2020}{Purdue University}{Ph.D., Industrial Engineering}{West Lafayette, IN}{}{Advisor: Roshanak Nateghi}
+\cventry{2016}{North Carolina State University}{B.S., Industrial and Systems Engineering}{Raleigh, NC}{}{}
+
+\tightsection{Leadership and Recognition}
+\cvitem{2025}{Society for Risk Analysis Best Paper Award, Foundations of Risk, for student-led work on ecological resilience.}
+\cvitem{2024}{C.A. Anderson Outstanding Faculty Award, NC State Industrial and Systems Engineering, selected by graduating seniors.}
+\cvitem{2024--2021}{Sustainable Society Conference Delegate, University Global Partnership Network; Rising Environmental Leadership Program Fellow, Stanford Woods Institute for the Environment.}
+\cvitem{Service}{Secretary, Society for Risk Analysis; Track Chair, Sustainability and Resilience of Infrastructure, International Symposium on Sustainable Systems and Technology.}
+
+\end{document}

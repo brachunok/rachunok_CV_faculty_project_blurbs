@@ -1,0 +1,633 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% "ModernCV" CV and Cover Letter
+% LaTeX Template
+% Version 1.3 (29/10/16)
+%
+% This template has been downloaded from:
+% http://www.LaTeXTemplates.com
+%
+% Original author:
+% Xavier Danaux (xdanaux@gmail.com) with modifications by:
+% Vel (vel@latextemplates.com)
+%
+% License:
+% CC BY-NC-SA 3.0 (http://creativecommons.org/licenses/by-nc-sa/3.0/)
+%
+% Important note:
+% This template requires the moderncv.cls and .sty files to be in the same 
+% directory as this .tex file. These files provide the resume style and themes 
+% used for structuring the document.
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%----------------------------------------------------------------------------------------
+%	PACKAGES AND OTHER DOCUMENT CONFIGURATIONS
+%----------------------------------------------------------------------------------------
+
+\documentclass[10pt,letterpaper,roman]{moderncv} % Font sizes: 10, 11, or 12; paper sizes: a4paper, letterpaper, a5paper, legalpaper, executivepaper or landscape; font families: sans or roman
+
+% these are the options from the CV link ------------------
+\usepackage[T1]{fontenc}
+\usepackage{fullpage}
+\usepackage[utf8]{inputenc}
+\usepackage{color,url}
+
+% adjust spacing 
+\usepackage{setspace}
+\usepackage{parskip}
+\setstretch{1.1}
+
+
+
+\definecolor{darkblue}{rgb}{0.0,0.0,0.75}
+\AtBeginDocument{\hypersetup{colorlinks,breaklinks,
+  linkcolor=darkblue,urlcolor=darkblue,
+  anchorcolor=darkblue,citecolor=darkblue}}
+\usepackage[backend=biber,
+           bibstyle=numeric,sorting=ydnt,sortcites=true,natbib=true,defernumbers=true,
+           maxbibnames=99,giveninits=true,uniquename=false]{biblatex}
+\addbibresource{papers.bib}
+
+%the stuff to make the student, highlight etc
+\renewcommand*{\mkbibnamegiven}[1]{
+\ifitemannotation{highlight}
+{\textbf{#1}}
+{\ifitemannotation{student}
+{\underline{#1}}
+{#1}}
+}
+
+
+
+\renewcommand*{\mkbibnamefamily}[1]{
+\ifitemannotation{highlight}
+  {\textbf{#1}}
+  {\ifitemannotation{student}
+  {\underline{#1}}
+  {#1}}
+\ifitemannotation{first}
+  {\textsuperscript{*}}
+  {}%
+\ifitemannotation{corresponding}
+  {$^\dagger$}
+  {}
+}%%
+
+%to get the numbering backwards
+% Count total number of entries in each refsection
+\AtDataInput{%
+  \csnumgdef{entrycount:\therefsection}{%
+    \csuse{entrycount:\therefsection}+1}}
+
+% Print the labelnumber as the total number of entries in the
+% current refsection, minus the actual labelnumber, plus one
+\DeclareFieldFormat{labelnumber}{\mkbibdesc{#1}}    
+\newrobustcmd*{\mkbibdesc}[1]{%
+  \number\numexpr\csuse{entrycount:\therefsection}+1-#1\relax}
+%%%
+
+\moderncvstyle{banking} % CV theme - options include: 'casual' (default), 'classic', 'oldstyle' and 'banking'
+\moderncvcolor{black} % CV color - options include: 'blue' (default), 'orange', 'green', 'red', 'purple', 'grey' and 'black'
+
+\usepackage{lipsum} % Used for inserting dummy 'Lorem ipsum' text into the template
+
+\usepackage[scale=.8]{geometry} % Reduce document margins
+%\setlength{\hintscolumnwidth}{3cm} % Uncomment to change the width of the dates column
+%\setlength{\makecvtitlenamewidth}{10cm} % For the 'classic' style, uncomment to adjust the width of the space allocated to your name
+
+
+%----------------------------------------------------------------------------------------
+%	NAME AND CONTACT INFORMATION SECTION
+%----------------------------------------------------------------------------------------
+
+%\firstname{Benjamin (Ben)} % Your first name
+%\familyname{Rachunok} % Your last name
+%\name{Benjamin (Ben) Rachunok}{a}
+\firstname{}
+\familyname{}
+\title{\textbf{Benjamin (Ben) Rachunok}}
+% this is hackasauros rex but it works. If you don't do this (plus the xpatch stuff below), there is a | after the name type to 'separate' out a title which it wants you to put afterwards.
+% somehow putting my name as the name didn't work, but name as title and bold it replicates everything that I want sans vertical line
+
+% All information in this block is optional, comment out any lines you don't need
+%\title{Curriculum Vitae}
+\address{915 Partners Way, Rm 4171}{Raleigh, NC 27606}
+\mobile{+1 (910) 398-7206}
+\phone{+1 (919) 513-7220}
+\fax{(919) 515 5281}
+\email{barachun@ncsu.edu}
+\homepage{scholar.google.com/citations?user=t3IhL-MAAAAJ&hl=en&oi=ao}{Google Scholar Link} % The first argument is the url for the clickable link, the second argument is the url displayed in the template - this allows special characters to be displayed such as the tilde in this example
+%\extrainfo{additional information}
+\photo[70pt][0.4pt]{pictures/new_bio.jpeg} % The first bracket is the picture height, the second is the thickness of the frame around the picture (0pt for no frame)
+%\quote{"A witty and playful quotation" - John Smith}
+
+%----------------------------------------------------------------------------------------
+
+\usepackage{xpatch}
+\makeatletter
+\xpatchcmd\maketitle
+   {\titlestyle{~|~\@title}}%
+   {\par\vskip1ex\titlestyle{\@title}}%
+   {}{}
+\makeatother
+
+
+
+
+
+\begin{document}
+
+% final paragraph skip sizing parameter
+
+
+
+%----------------------------------------------------------------------------------------
+%	CURRICULUM VITAE
+%----------------------------------------------------------------------------------------
+
+\maketitle % Print the CV title
+\setlength{\parskip}{6pt}
+%----------------------------------------------------------------------------------------
+%	EDUCATION SECTION
+%----------------------------------------------------------------------------------------
+
+
+\section{Academic Appointments}
+\cventry{2023--}{North Carolina State University}{Assistant Professor}{Industrial and Systems Engineering}{Raleigh, NC}{}
+
+\cventry{2023--}{North~Carolina State University}{Graduate Faculty}{Operations Research}{Raleigh, NC}{}
+
+\cventry{2020--2021}{Stanford University}{Rising Environmental Leadership Program Fellow}{Woods Institute for the Environment}{Stanford, CA}{}
+
+\cventry{2017--2020}{Sandia National Labs}{R\&D Intern}{Center for Computing Research}{Albuquerque, NM}{Supervisor: Dr. Andrea Staid}
+
+
+\vspace{.4cm}
+
+\section{Education \& Training}
+
+  % Arguments not required can be left empty
+\cventry{2020-2022}{Stanford University}{Postdoctoral Researcher}{Civil and Environmental Engineering}{Stanford, CA}{Advisor: Dr. Sarah Fletcher}
+\cventry{2016-2020}{Purdue University}{Ph.D.}{Industrial Engineering}{West Lafayette, IN}{Advisor: Dr. Roshanak Nateghi}
+\cventry{2011--2016}{North Carolina State University}{Bachelor of Science}{Industrial and Systems Engineering}{Raleigh, NC}{}
+
+\vspace{.4cm}
+%----------------------------------------------------------------------------------------
+%	Publication ssection (from this github http://www.hansenlab.org/cv_bibliography_tex )
+%----------------------------------------------------------------------------------------
+
+
+
+\defbibnote{mynote}{$^*$ indicates equal contributions, \underline{Underline} indicates an advisee\\}
+
+
+%------------------------------------------------
+% Funding
+%------------------------------------------------
+
+
+%------------------------------------------------
+% Funding
+%------------------------------------------------
+
+\section{Research Support}
+
+\cventry{August 2026--July 2029}
+{\$389,206 NC State / \$884,606 total}
+{Collaborations in Artificial Intelligence and Geosciences (CAIG)}
+{National Science Foundation}
+{Co-PI}
+{\textit{Artificial Intelligence-Driven Optimization of Coastal Morphodynamics and Infrastructure Resilience}
+\newline
+{\small Develops AI-enabled surrogate models of coastal morphodynamics to accelerate simulation of barrier-island evolution under uncertain climate conditions. The project couples these models with adaptive decision methods to evaluate long-term infrastructure and coastal-management strategies.}
+\newline
+{\small \textit{Collaborative PIs: Katherine Anarde (NC State), Brad Murray (Duke), Laura Moore (UNC--Chapel Hill)}}}
+
+
+\cventry{September 2026--August 2029}
+{\$80,054 NC State / \$697,903 total}
+{Infrastructure Systems and People}
+{National Science Foundation}
+{PI}
+{\textit{AI-Enabled Decision Support for Rate Setting and Infrastructure Investment in Decentralized Water Utilities under Drought}
+\newline
+{\small Develops AI-enabled methods to characterize decentralized water utilities and support rate-setting and infrastructure-investment decisions under increasing drought risk. The project integrates information extracted from utility and regulatory records with models of infrastructure, financial, and household outcomes.}
+\newline
+{\small \textit{Collaborative PIs: Marta Zaniolo (Duke), Eric Edwards (UC Davis), Mehdi Nemati (UC Riverside)}}}
+
+
+\cventry{May 2025--December 2026}
+{\$99,820}
+{North Carolina Collaboratory}
+{State of North Carolina}
+{Lead PI}
+{\textit{North Carolina Data Center Water Use Analysis}
+\newline
+{\small Quantifies the water, wastewater, energy, and infrastructure implications of data-center development in North Carolina. The project develops empirical analyses and decision-support information for state and local policymakers evaluating future data-center growth.}
+\newline
+{\small \textit{Co-PI: Jordan Kern (NC State)}}}
+
+
+\cventry{May 2025--December 2026}
+{\$99,719}
+{North Carolina Collaboratory}
+{State of North Carolina}
+{Lead PI}
+{\textit{North Carolina Power System Restoration Optimization}
+\newline
+{\small Develops optimization and scheduling methods for post-disaster electric-power restoration, with an emphasis on allocating limited restoration resources under uncertain outage conditions. The project evaluates how improved outage forecasts affect restoration decisions and system recovery.}}
+
+
+\cventry{June 2024--June 2025}
+{\$75,000}
+{Digitizing Utilities Prize, Phase 1}
+{U.S. Department of Energy}
+{Lead PI}
+{\textit{North Carolina Short-Term Power Outage Prediction}
+\newline
+{\small Develops machine-learning models that combine weather forecasts and utility data to predict short-term power outages across North Carolina electric cooperatives. The resulting forecasts support utility decisions about pre-positioning crews and restoration resources before extreme-weather events.}
+\newline
+{\small \textit{Co-PIs: Jordan Kern (NC State), Sarah Shashaani (NC State)}}}
+
+
+\cventry{August 2024--August 2025}
+{\$30,000}
+{Research Collaboration Fund}
+{University Global Partnership Network}
+{Lead NC State PI}
+{\textit{Leveraging AI for Real-Time Prediction of Extreme Weather Events to Foster Climate Resilience: A Global Research Alliance}
+\newline
+{\small Supports an international collaboration developing AI-based approaches for predicting and assessing the impacts of extreme-weather events. The project connects computational methods for extreme-weather prediction and disaster-risk management across three international partner universities.}
+\newline
+{\small \textit{Collaborators: Erick Sperandio (University of Surrey), Roberto Marcondes Cesar Junior (University of S\~ao Paulo)}}}
+
+\cventry{June 2024--June 2025}
+{\$7,625}
+{R.L. Rabb Science and Society Fund}
+{North Carolina State University}
+{Lead PI}
+{\textit{North Carolina Climate \& Health Systems Impacts Symposium}
+\newline
+{\small Supported an interdisciplinary symposium connecting researchers and practitioners working at the intersection of climate change, infrastructure, and human health in North Carolina.}}
+
+
+\cventry{September 2022--August 2023}
+{\$100,000}
+{UPS Endowment Fund}
+{Stanford University}
+{Co-PI}
+{\textit{Assessing Drought Impacts on Urban Water Affordability and Access}
+\newline
+{\small Developed socio-hydrological and data-driven methods to quantify how drought, utility rate structures, and heterogeneous household responses affect water affordability and access.}}
+
+
+\clearpage
+
+
+
+
+%------------------------------------------------
+% Selected Publications
+%------------------------------------------------
+
+
+\vspace{.4cm}
+
+\printbibliography[title=Peer-Reviewed Journal Articles, keyword=peerjournal,prenote=mynote]
+\vspace{.4cm}
+\printbibliography[title=Manuscripts Under Review,keyword=review,prenote=mynote]
+\vspace{.4cm}
+% this block removes the numbering for the
+
+%----------------------------------------------------------------------------------------
+%	Seminars
+%----------------------------------------------------------------------------------------
+\section{Selected Honors \& Awards}
+%, an award that is voted on by the students.
+\cventry{2026}{Kenan Institute for Engineering, Technology \& Science}{KIETS Climate Leaders Program}{}{}{Selected with Ph.D. student Juan Chala as a 2026 Student/Mentor team.}
+
+\cventry{2025}{Society for Risk Analysis}{Best Paper Award, Foundations of Risk}{}{}{Award given to Ph.D. Student Yamil Essus's paper on ecological resilience.}
+
+
+
+\cventry{2024}{NC State ISE Department}{C.A. Anderson Outstanding Faculty Award}{}{}{Award given to one faculty per year as voted by graduating seniors}
+\cventry{2024}{University Global Partnership Network}{Sustainable Society Conference Delegate}{}{}{One of 8 faculty selected from NC State to attend}
+%\section{Publications}
+\cventry{2021}{Stanford Woods Institute for the Environment}{Rising Environmental Leadership Program Fellow}{}{}{}
+\cventry{2020}{Purdue University School of Industrial Engineering}{Outstanding Research Award}{}{}{}
+\cventry{2020}{Purdue University School of Industrial Engineering}{Outstanding Service Award}{}{}{}
+\cventry{2020}{Society for Risk Analysis Engineering and Infrastructure Specialty Group}{Student Spotlight}{}{}{}
+\cventry{2018}{Purdue University School of Industrial Engineering}{Lee Chaden Fellowship}{}{}{}
+\cventry{2018}{Purdue University}{Estus and Vashti Magoon Award}{}{}{}
+\nocite{*}
+
+
+\vspace{.2cm}
+
+\section{Research Advising}
+\subsection{Current PhD Student Advisees}
+
+\cventry{Industrial \& Systems Engineering}{NC State University}{Ignacio Sepulveda}{Spring 2023-present}{}{}{}
+\cventry{Industrial \& Systems Engineering}{NC State University}{Shakhawath Hossain}{Fall 2025-present}{}{}{}
+\cventry{Business Management}{NC State University}{Camryn Deames}{Fall 2025-present}{}{Co-advised with Dr. Brandon McConnell}{}
+\cventry{Operations Research}{NC State University}{Elizabeth Harris}{Fall 2025-present}{}{}{}
+\cventry{Operations Research}{NC State University}{Caroline Hayes}{Fall 2025-present}{}{}{}
+\cventry{Industrial \& Systems Engineering}{NC State University}{Juan Chala}{Fall 2025-present}{}{}{}
+
+\vspace{.3cm}
+\subsection{Current Master's Student Advisees}
+
+\cventry{Operations Research}{NC State University}{Zackaria Radwan}{Fall 2026-present}{}{}{}
+
+\vspace{.3cm}
+\subsection{Completed PhD Supervisions}
+
+\cventry{Spring 2023--Spring 2026}
+{NC State University}
+{Yamil Essus}
+{Industrial \& Systems Engineering}
+{Advisor}
+{\small Research focused on computational methods for quantifying resilience in coupled infrastructure and community systems, including access to essential services during power outages and the translation of ecological resilience concepts to engineered systems.
+\newline
+\textit{Current Position: Postdoctoral Fellow, University of Toronto}}
+
+\cventry{Spring 2024--Spring 2026}
+{NC State University}
+{Robert Smith}
+{Operations Research}
+{Co-advisor with Dr. Brandon McConnell and Dr. Russell King}
+{\small Research focused on operations research methods for risk and decision-making in complex systems. 
+\newline
+\textit{Current Position: Postdoctoral Research Associate, Institute for Risk Management and Insurance Innovation, UNC--Chapel Hill}}
+
+\cventry{Spring 2024--Spring 2026}
+{NC State University}
+{Austin Semmel}
+{Operations Research}
+{Co-advisor with Dr. Brandon McConnell and Dr. Sebastian Heese}
+{\small Research focused on data-driven and operations research methods for evaluating operational efficiency and decision-making in U.S. Army aviation systems.
+\newline
+\textit{Current Position: Senior Instructor, U.S. Military Academy at West Point}}
+
+
+\vspace{.3cm}
+\subsection{Master's Alumni}
+
+\cventry{Operations Research}{NC State University}{Teresa Groton}{Fall 2024-Spring 2026}{}{Current Position: U.S. Military Academy at West Point}{}
+\cventry{Industrial \& Systems Engineering}{NC State University}{Patrick Leavitt}{Fall 2023-Spring 2025}{}{Current Position: Data Scientist, U.S. Coast Guard}{}
+
+\vspace{.3cm}
+\subsection{NC State Graduate Advisory Committees}
+
+\cventry{Graduate Advisory Committee}{NC State University}{Edric Pham}{Fall 2026-present}{Ph.D. Committee Member}{}{}
+\cventry{Graduate Advisory Committee}{NC State University}{Madison Horgan}{Fall 2026-present}{Ph.D. Committee Member}{}{}
+\cventry{Graduate Advisory Committee}{NC State University}{Ryan Andersen}{Summer 2026-present}{Ph.D. Committee Member}{}{}
+\cventry{Operations Research}{NC State University}{Verónica Díaz-Pacheco}{Summer 2026-present}{Ph.D. Committee Member}{}{}
+\cventry{Operations Research}{NC State University}{Cameron Lisy}{Summer 2026-present}{Ph.D. Committee Member}{}{}
+\cventry{Graduate Advisory Committee}{NC State University}{Laura Mora}{Spring 2026-present}{Ph.D. Committee Member}{}{}
+\cventry{Graduate Advisory Committee}{NC State University}{Roya Sahraei}{Spring 2026-present}{Ph.D. Committee Member}{}{}
+\cventry{Graduate Advisory Committee}{NC State University}{Lindsey Jacobson}{Fall 2025-present}{Ph.D. Committee Member}{}{}
+\cventry{Graduate Advisory Committee}{NC State University}{Yongseok Jeon}{Spring 2025-present}{Ph.D. Committee Member}{}{}
+\cventry{Graduate Advisory Committee}{NC State University}{Lucia Rebeca Gomez Hurtado}{Spring 2025-present}{Ph.D. Committee Member}{}{}
+\cventry{Graduate Advisory Committee}{NC State University}{Archit Sunil Kulkarni}{Spring 2025-present}{M.S. Committee Member}{}{}
+\cventry{Industrial \& Systems Engineering}{NC State University}{Troy Wibowo}{Spring 2024-present}{Ph.D. Committee Member}{}{}
+
+\vspace{.3cm}
+\subsection{Graduate School Representative Service}
+
+\cventry{Economics \& Management}{NC State University}{Clayson Shumway}{Summer 2025-present}{Graduate School Representative}{}{}
+
+\vspace{.3cm}
+\subsection{External Graduate Advisory Committees}
+
+\cventry{Graduate Advisory Committee}{Duke University}{Cameron Moore}{Spring 2026-present}{Ph.D. Committee Member}{Advisor: Dr. Marta Zaniolo}{}
+\cventry{Environmental and Water Resources Engineering}{University of Georgia}{Swagato Biswas Ankon}{Spring 2023-present}{MS Committee Member}{}{}
+
+\vspace{.3cm}
+\subsection{Completed Graduate Advisory Committees}
+
+\cventry{Industrial \& Systems Engineering}{NC State University}{Pranav Jain}{Spring 2023-Spring 2024}{Ph.D. Committee Member}{}{}
+
+\vspace{.3cm}
+
+
+
+\subsection{Graduate Independent Study Advisees}
+
+
+\cventry{Integrated Manufacturing Systems Engineering Institute}{NC State University}{Aakash Dhruv}{Spring 2024}{}{Current Position: Supply Chain Engineering, Amazon}{}
+
+\vspace{.3cm}
+\subsection{Undergraduate Research Advisees}
+
+\cventry{Industrial \& Systems Engineering}{NC State University}{Audrey Westlund}{ Spring 2025-present}{}{}{}
+
+\cventry{Industrial \& Systems Engineering}{NC State University}{Ashton Sumpter}{ Spring 2025-present}{}{}{}
+
+
+\cventry{Industrial \& Systems Engineering}{NC State University}{Matthew Bogdan}{ Fall 2024-present}{}{}{}
+
+
+\cventry{Industrial \& Systems Engineering REU}{NC State University}{James Wilt}{ Summer 2024-present}{}{}{}
+
+\cventry{Industrial \& Systems Engineering REU}{NC State University}{Ashelynn Jacobson}{ Summer 2024-present}{}{}{}
+   \cventry{Industrial \& Systems Engineering}{NC State University}{Drew Karnbad}{Spring 2024-present}{}{}{}
+   \cventry{Industrial \& Systems Engineering}{NC State University}{Mike Mueller}{ Spring 2024}{}{}{}
+
+    \cventry{Industrial \& Systems Engineering}{University of Puerto Rico at Mayagüez}{Victoria Mendez Gonzalez}{Summer 2023}{}{}{}
+    \cventry{MI-REU Program}{NC State University}{Fatemeh Heydari}{Summer 2023}{}{}{}
+    \cventry{MI-REU Program}{NC State University}{Estevan Zamora}{Summer 2023}{}{}{}
+
+    \cventry{Honors Thesis}{NC State University}{Julia Seidel}{Spring 2023}{}{}
+    \cventry{}{Stanford University}{Adam Nayak}{2021-2022}{}{}
+
+\vspace{.2cm}
+
+\section{Policy Engagement \& Government Briefings}
+
+\cventry{August 2026}{North Carolina Data Center Water Resource Analysis}{Fayetteville City Council Work Session}{Fayetteville, NC}{}{Invited policy briefing on data-center water, energy, wastewater, and infrastructure impacts}
+
+\cventry{July 2026}{Initial Assessment Plan: North Carolina Data Center Water Resource Analysis}{North Carolina Energy Policy Task Force}{Raleigh, NC}{}{}
+
+
+%------------------------------------------------
+% Teaching
+% -----------------------------------------------
+\section{Teaching}
+\begin{spacing}{0}
+\cventry{Spring 2023-Fall 2025}{ISE408: Design and Control of Production and Service Systems}{}{}{}{}
+\cventry{Fall 2023, Fall 2024, Fall 2025}{ISE589: Computational Applications of Sustainability and Resilience}{}{}{}{}
+\end{spacing}
+
+
+\vspace{.2cm}
+
+\section{Invited Seminars}
+
+\cventry{April 2026}{The Myth of Access: Affordability, Perception, and the Reality of Infrastructure Equity}{ECo Talks, The Earth Commons}{Georgetown University}{}{}
+
+\cventry{February 2026}{The Myth of Access: Quantifying Access to Essential Services Using AI}{CEE Graduate Colloquium}{Duke University}{Durham, NC}{}
+
+
+\cventry{February 2026}{Risk, Optimization, and AI: Quantifying Access to Essential Services
+}{Civil and Environmental Engineering}{Stanford University}{}{}
+
+
+\cventry{December 2025}{Quantifying Non-Spatial Dimensions of Access to Essential Services}{Environmental, Water, and Coastal Engineering Seminar Series}{NC State University}{Raleigh, NC}{}
+
+
+
+\cventry{April 2025}{Quantifying and Operationalizing Resilience, Equality and Equity in Power Systems}{Society for Risk Analysis Risk Science Webinar Series}{Virtual}{}{}
+
+
+\cventry{October 2024}{Quantifying Community Resilience}{AI for Extreme Weather Event and Disaster Risk Management Seminar Series}{Virtual}{}{}
+
+\cventry{April 2024}{Engineering vs. Ecological Resilience}{Center for Environmental and Resource Economic Policy}{NC State University}{}{}
+
+\cventry{February 2024}{The Pitfalls of Aggregation in Assessing Community Resilience}{International Risk and Resilience Research Alliance}{Virtual}{}{}
+
+\cventry{April 2023}{Ethics \& Social Responsibility of Data Analytics}{Energy Data Analytics Symposium}{Duke University}{}{}
+
+\cventry{March 2023}{Linking Sustainability \& Resilience with Operations Research}{Operations Research Seminar Series}{NC State University}{}{}
+
+\cventry{March 2022}{Avoiding Resilience Traps with Unsupervised Learning}{Civil \& Environmental Engineering}{Cornell University}{}{}
+
+\cventry{January 2022}{Methods for Operationalizing Community Resilience Using Big Data}{Industrial \& Systems Engineering}{NC State University}{}{}
+
+\cventry{April 2020}{Social Resilience Fingerprinting}{INFORMS Student Chapter Summer Research Series}{Oklahoma University}{}{}
+%\cventry{December 2021}{Methods for Operationalizing Community Resilience Using Big Data}{Industrial \& Systems Engineering}{NC State University}{}{}
+\vspace{.2cm}
+%------------------------------------------------
+% Conference Publications
+%------------------------------------------------
+\section{Invited Conference Presentations}
+
+\cventry{May 2026}{Beyond Geography: Population-Scale Measurement of A-Spatial Food Access}{Society for Risk Analysis Europe Annual Conference}{Alicante, Spain}{}{\textit{Using Large Language Models}}
+
+
+\cventry{December 2025}{Incorporating Equity and Fairness into a Mathematical Model}{Society for Risk Analysis Annual Meeting}{Washington, DC}{}{\textit{for Power Restoration After Natural Hazards}}
+
+\cventry{December 2025}{The Future of Risk Analysis: Perspectives from Emerging Risk Professionals}{Society for Risk Analysis Annual Meeting}{Washington, DC}{}{}
+
+\cventry{October 2025}{Incorporating Equity and Fairness into a Mathematical Model}{INFORMS Annual Meeting}{Atlanta, GA}{}{\textit{for Power Restoration After Natural Hazards}}
+
+\cventry{June 2025}{Post-disaster Power System Restoration Optimization}{Society for Risk Analysis Europe Annual Conference}{Stavanger, Norway}{}{} %sra europe
+
+
+
+
+\cventry{December 2024}{Integrating Theories of Community Resilience}{Society for Risk Analysis Annual Meeting}{Austin, TX}{}{}
+
+\cventry{October 2023}{Predicting and Understanding Residential Water use with Interpretable Machine Learning}{INFORMS Annual Meeting}{Phoenix, AZ}{}{}
+\cventry{June 2023}{Quantifying Community Resilience to Break Resilience Traps}{The International Symposium on Sustainable Systems and Technology}{Fort Collins, CO}{}{}
+
+\cventry{May 2023}{Quantifying Community Transformation}{Institute for Industrial and Systems Engineers Annual Conference}{New Orleans, LA}{}{}
+
+\cventry{December 2022}{Socio-hydrological impacts of water scarcity on household water affordability}{AGU Fall Meeting}{New Orleans, LA}{}{}
+
+\cventry{December 2022}{Socio-hydrological impacts of water scarcity on household water affordability}{Society for Risk Analysis Annual Meeting}{Tampa, FL}{}{}{}{}
+\cventry{December 2020}{Quantifying Community Resilience to Break Resilience Traps}{Society for Risk Analysis Annual Meeting}{Virtual}{}{}
+\cventry{June 2020}{Be Careful Where You Get Your Tweets: Bias in Analysis from Tweet Acquisition Source}{International Conference on Computational Social Science (IC2S2).}{Virtual}{}{}
+\cventry{October 2020}{Quantifying Community Transformation}{INFORMS Annual Meeting}{Virtual}{}{}
+
+\cventry{May 2020}{Natural Hazard Twitter Analysis Depends on Tweet Sources}{Natural Hazards Center Researcher's Meeting}{Virtual}{}{}
+
+\cventry{October 2019}{Social Resilience Fingerprinting}{INFORMS Annual Meeting}{Seattle, WA}{}{}
+
+\cventry{May 2019}{Interdependent Infrastructure System Risk \& Resilience to Natural Hazards.}{Institute for Industrial and Systems Engineers Annual Conference}{Orlando, FL}{}{}
+\cventry{December 2018}{Electric Power Infrastructure Resilience}{Society for Risk Analysis Annual Meeting}{New Orleans, LA}{}{}
+\cventry{October 2018}{The Sensitivity of Electric Power Infrastructure Resilience to the Spatial Distribution of Disaster Impacts}{INFORMS Annual Meeting}{Phoenix, AZ}{}{}
+
+\cventry{June 2018}{Stochastic Unit Commitment Performance Considering Monte Carlo Wind Power Scenarios}{IEEE International Conference on Probabilistic Methods Applied to Power 2018 Systems}{Boise, ID}{}{}
+
+\cventry{December 2017}{Transportation Network Recovery Analysis, an Equilibrated Perspective}{Society for Risk Analysis Annual Meeting}{Crystal City, VA}{}{}
+
+\cventry{October 2017}{The Cost of Wrong Assumptions in Tropical Cyclone Frequency Distributions}{INFORMS Annual Meeting}{Houston, TX}{}{}
+
+\cventry{May 2016}{UAVs Provide Lifesaving Medical Care}{Institute for Industrial and Systems Engineers Annual Conference}{Anaheim, CA}{}{}
+
+
+
+
+%-----------------------------------------------
+\section{Student Conference Presentations}
+\underline{Underline} indicates an advisee\\
+
+
+\cventry{December 2025}{Characterization of the Dependency Between Power and Communication Outages}{Society for Risk Analysis Annual Meeting}{Washington, DC}{}{\underline{E. Harris} and \textbf{B. Rachunok}}
+
+\cventry{December 2025}{Expanding the Dimensions of Food Access: Linking Experience and Geography}{Society for Risk Analysis Annual Meeting}{Washington, DC}{}{\textit{Through Data-Driven Analysis}\newline \underline{T. Groton} and \textbf{B. Rachunok}}
+
+\cventry{June 2025}{A Framework for Analyzing Operational Efficiency in US Army Aviation}{93rd Military Operations Research Society Symposium}{Leesburg, VA}{}{\textit{Self-Organizing Map-based Clustering of Flight Dispatch Decisions}\newline \underline{A. Semmel}, H. S. Heese, B. McConnell, M. Powell, and \textbf{B. Rachunok}\newline Selected Best in Working Group (Readiness)}
+
+
+\cventry{June 2025}{Quantifying Ecological Resilience}{Society for Risk Analysis Europe Annual Conference}{Stavanger, Norway}{}{\underline{Y. Essus} and \textbf{B. Rachunok}} %sra europe
+
+
+\cventry{December 2024}{Fairness in Post-Disaster Power Restoration}{Society for Risk Analysis Annual Meeting}{Austin, TX}{}{\underline{I. Sepulveda} and \textbf{B. Rachunok}}
+
+
+\cventry{December 2024}{Quantifying Ecological Resilience}{Society for Risk Analysis Annual Meeting}{Austin, TX}{}{\underline{Y. Essus} and \textbf{B. Rachunok}}
+
+
+
+% ignacio and yamil INFORMS
+\cventry{October 2024}{Fairness in Post-Disaster Power Restoration}{INFORMS Annual Meeting}{Seattle, WA}{}{\underline{I. Sepulveda} and \textbf{B. Rachunok}}
+
+\cventry{October 2024}{Estimating Access risk during blackouts due to vehicle electrification in North Carolina}{INFORMS Annual Meeting}{Seattle, WA}{}{\underline{Y. Essus} and \textbf{B. Rachunok}}
+
+% add ignacio and yamil ISSST
+\cventry{June 2024}{Quantifying Social Capital}{International Symposium on Sustainable Systems and Technology}{Baltimore, MD}{}{\underline{I. Sepulveda} and \textbf{B. Rachunok}}
+
+
+\cventry{June 2024}{Electric Vehicles Limit Equitable Access to Essential Services During Blackouts}{International Symposium on Sustainable Systems and Technology}{Baltimore, MD}{}{\underline{Y. Essus} and \textbf{B. Rachunok}}
+
+\cventry{December 2023}{Quantifying Social Capital}{Society for Risk Analysis Annual Meeting}{Washington, DC}{}{\underline{I. Sepulveda} and \textbf{B. Rachunok}}
+
+\cventry{December 2023}{Electric Vehicles Limit Equitable Access to Essential Services During Blackouts}{Society for Risk Analysis Annual Meeting}{Washington, DC}{}{\underline{Y. Essus} and \textbf{B. Rachunok}}
+
+\cventry{October 2023}{Electric Vehicles Limit Equitable Access to Essential Services During Blackouts}{INFORMS Annual Meeting}{Phoenix, AZ}{}{\underline{Y. Essus} and \textbf{B. Rachunok}}
+
+
+\section{Scientific Community Service}
+\subsection{Reviewer}
+\underline{Journal Articles}
+
+\textit{Communications Engineering, Journal of Infrastructure Systems, Journal of Water Resources Planning and Management, Nature Communications, IEEE Access, Risk Analysis, International Journal of Disaster Risk Reduction, Reliability Engineering and System Safety, Utility Policy, Journal of Management in Engineering
+}
+
+\underline{External Grant Proposals}
+
+DOE Science Synthesis Prize, November 2024 \\
+NSF Human-Environment Geographical Sciences Program, ad hoc, May 2023\\
+NSF Human-Environment Geographical Sciences Program, ad hoc, January 2023
+
+\vspace{.2cm}
+\subsection{Conference Organizing}
+\cventry{2024}{International Symposium on Sustainable Systems and Technology (ISSST)}{Sustainability and Resilience of Infrastructure Track Chair}{}{}{}
+
+\cventry{2023}{Society for Risk Analysis Annual Meeting}{Equity, Sustainability and Engineering Session Chair}{}{}{}
+\vspace{.2cm}
+\subsection{Professional Societies}
+\begin{spacing}{0}
+\cventry{2016-present}{Society for Risk Analysis}{}{}{}{Council member 2021-2023, Secretary 2024-present}
+\cventry{2017-present}{INFORMS}{}{}{}{}
+\cventry{2016-present}{Institute for Industrial and Systems Engineers}{}{}{}{}
+\end{spacing}
+
+\section{University Service}
+
+\subsection{Department and University Committees}
+\begin{spacing}{0}
+\cventry{Fall 2023, Spring 2024}{ISE Masters of Engineering Management Committee}{}{}{}{}
+\cventry{Spring 2023, Fall 2024, Spring 2025}{ISE PhD Admissions Committee}{}{}{}{}
+\end{spacing}
+
+\subsection{Other Service}
+\begin{spacing}{0}
+\cventry{Spring 2023, Fall 2023, Spring 2024, Fall 2024}{Engineering Open House}{}{}{}{}
+\cventry{Summer 2023, Summer 2024}{ISE Summer Camp}{}{}{}{}
+\end{spacing}
+
+
+\end{document}
